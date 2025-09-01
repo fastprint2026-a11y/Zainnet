@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisa Market Crypto - ZAIN.NET</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-6">
+
+  <h1 class="text-2xl font-bold mb-4 text-center">
+    ?? Analisa Market Crypto <br />
+    <span class="text-green-400">CREATE BY ZAIN.NET</span><br />
+    <span class="text-sm text-gray-400">WA 085231176586</span>
+  </h1>
+
+  <div class="flex justify-center items-center gap-3 mb-4">
+    <p class="text-gray-400 text-sm">
+      ?? Data diperbarui otomatis setiap 5 menit
+    </p>
+    <button id="manualRefresh" class="bg-blue-500 hover:bg-blue-600 px-3 py-1 rounded-lg text-sm">
+      ? Refresh
+    </button>
+  </div>
+
+  <!-- Tabel utama -->
+  <div class="overflow-x-auto">
+    <table class="table-auto w-full text-left border border-gray-700" id="coinTable">
+      <thead class="bg-gray-800">
+        <tr>
+          <th class="p-2">Pair</th>
+          <th class="p-2">Volume</th>
+          <th class="p-2">Sinyal Akhir</th>
+          <th class="p-2">Detail</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Modal detail -->
+  <div id="modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center p-4">
+    <div class="max-w-3xl w-full bg-gray-800 text-white rounded-xl shadow-lg p-4">
+      <h2 id="modalTitle" class="text-xl font-bold mb-2"></h2>
+      <p id="finalSignal" class="text-sm text-gray-400 mb-4"></p>
+
+      <table class="table-auto w-full text-left border border-gray-700 mb-4" id="detailTable">
+        <thead class="bg-gray-700">
+          <tr>
+            <th class="p-2">Timeframe</th>
+            <th class="p-2">Sinyal</th>
+            <th class="p-2">Harga</th>
+            <th class="p-2">SL / TP</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="flex justify-between">
+        <button id="btnKeterangan" class="bg-yellow-500 hover:bg-yellow-600 px-3 py-1 rounded-lg text-sm">
+          Keterangan
+        </button>
+        <button id="btnClose" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-lg text-sm">
+          Tutup
+        </button>
+      </div>
+
+      <div id="reasonsBox" class="mt-4 p-3 bg-gray-700 rounded-lg hidden">
+        <h3 class="text-lg font-semibold mb-2">?? Keterangan Analisa</h3>
+        <ol id="reasonsList" class="list-decimal list-inside space-y-1 text-sm"></ol>
+        <p id="confidenceLevel" class="mt-3 text-yellow-400"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
